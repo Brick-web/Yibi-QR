@@ -113,7 +113,11 @@ Copyright (c) 2026 奥易-ALLEasy
 
 ## English
 
-Yibi QR turns a URL and a message into a hand-drawn QR code. Watch the [2027 New Year fireworks](./handwriting.gif) or the [handwritten invitation (MP4)](./handwriting.mp4). Scan the final frame of either animation or the [still image](./sample.png) to open this project.
+Yibi QR turns a URL and a message into a hand-drawn QR code.
+
+<img src="./handwriting-en.gif" alt="A handwritten 2027 Happy New Year greeting with colorful fireworks that becomes a scannable QR code" width="400">
+
+Wait for the fireworks to fade, then scan the final frame to open this project. You can also view the [Chinese greeting](./handwriting.gif), [still image](./sample.png) or [handwritten invitation (MP4)](./handwriting.mp4).
 
 ### Quick start
 
