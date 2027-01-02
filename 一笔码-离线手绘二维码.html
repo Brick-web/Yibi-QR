@@ -124,6 +124,48 @@ body.zoomed .sheet canvas{width:var(--big,100%);height:var(--big,100%);inset:var
 .designs button[aria-pressed=true]:after{position:absolute;bottom:0;right:0;content:'✓';line-height:17px;width:18px;height:17px;text-align:center;background:var(--blue);color:#fff;font-weight:600;font-size:12px;border-top-left-radius:8px}
 @media(max-width:850px){.designs{max-width:300px;margin:4px auto 1px;width:100%}}
 
+.colorEditors{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.colorEditor+.colorEditor{margin-top:18px;padding-top:17px;border-top:1px solid #edf0f4}
+.colorEditorHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.colorEditorHead b{font-size:13px}
+.colorSwatch{width:25px;height:25px;flex:0 0 25px;border:1px solid #d5d9e1;border-radius:7px;box-shadow:0 1px 2px #1d243308}
+.colorModes{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:10px;padding:3px;background:#f0f2f6;border-radius:9px}
+.colorModes button{min-height:29px;border-radius:7px;font-size:12px;color:var(--sub)}
+.colorModes button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 4px #1922411a;font-weight:650}
+.colorPreview{height:24px;margin-top:10px;border:1px solid #d7dbe4;border-radius:7px;box-shadow:inset 0 0 0 1px #fff8}
+.colorSolid{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px;color:var(--sub)}
+.colorSolid input[type=color]{width:42px;height:29px;padding:2px;border:1px solid #d7dbe4;border-radius:7px;background:#fff;cursor:pointer}
+.colorGradient{margin-top:10px}
+.colorPresets{margin-top:11px}
+.colorPresetList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:7px}
+.colorPreset{display:flex;min-width:0;align-items:stretch;border:1px solid var(--line);border-radius:7px;background:#fff;overflow:hidden}
+.colorPresetApply{min-width:0;flex:1;justify-content:flex-start;gap:5px;padding:4px 5px;border-radius:0;font-size:11px;font-weight:500;overflow:hidden}
+.colorPresetApply:hover:not(:disabled){background:#f4f6ff}
+.colorPresetApply>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.colorPresetSwatch{width:27px;height:14px;flex:0 0 27px;border:1px solid #d7dbe4;border-radius:4px;box-shadow:inset 0 0 0 1px #fff8}
+.colorPresetDelete{width:21px;height:100%;border-left:1px solid #edf0f4;border-radius:0;color:var(--sub);font-size:14px;font-weight:400}
+.colorPresetDelete:hover:not(:disabled){background:#fff0f1;color:#c13c4b}
+.colorPresetCreate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:7px}
+.colorPresetCreate input[type=text]{height:29px;margin:0;padding:4px 8px;font-size:12px}
+.colorPresetSave{height:29px;padding:0 8px;border:1px solid var(--line);border-radius:7px;color:var(--blue);font-size:12px;font-weight:600}
+.colorPresetSave:hover:not(:disabled){background:var(--tint)}
+@media(max-width:440px){.colorPresetList{grid-template-columns:1fr}.colorPresetCreate{grid-template-columns:minmax(0,1fr) auto}}
+.colorAngle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.colorAngle input{flex:1;min-width:0}
+.colorAngle output{width:38px;margin:0;text-align:right}
+.colorStopsHead{margin-top:11px;font-size:12px;color:var(--sub)}
+.colorStops{display:grid;gap:7px;margin-top:7px}
+.colorStop{display:grid;grid-template-columns:29px minmax(0,1fr) 43px 24px;align-items:center;gap:6px}
+.colorStop input[type=color]{width:29px;height:27px;padding:2px;border:1px solid #d7dbe4;border-radius:6px;background:#fff;cursor:pointer}
+.colorStop input[type=range]{min-width:0;height:18px}
+.colorStop input[type=number]{width:43px;height:27px;padding:3px 4px;border:1px solid #d8dbe1;border-radius:6px;outline:0;text-align:right;font-size:12px}
+.colorStop input[type=number]:focus{border-color:#6381ee;box-shadow:0 0 0 3px #2a55e511}
+.colorStop button{width:24px;height:27px;color:var(--sub);font-size:16px}
+.colorStop button:hover:not(:disabled){color:#c13c4b;background:#fff0f1}
+.colorStop button:disabled{opacity:.3}
+.colorAdd{margin-top:8px;color:var(--blue);font-size:12px}
+@media(max-width:440px){.colorStop{grid-template-columns:27px minmax(0,1fr) 40px 22px;gap:4px}.colorStop input[type=color]{width:27px}.colorStop input[type=number]{width:40px}}
+
 #language{border:1px solid var(--line);padding:4px 9px;white-space:nowrap}
 :lang(en).brand{font-family:system-ui,sans-serif;font-size:24px;white-space:nowrap}
 html[lang=en] .modes button{font-size:13px;gap:5px;padding:0 4px}
@@ -195,6 +237,48 @@ html[lang=en] .test span{overflow-wrap:anywhere}
     <div class="hint">自动稿和辅助框仅作参考，不会导出到成品中。切换模式会保留各自的画稿。</div>
     <button id="template" class="secondary wide"><i data-i="paper"></i>另存带辅助框的练习纸</button>
    </div>
+  </div>
+  <div class="colorEditors" id="colorEditors">
+   <section class="colorEditor" data-color-editor="background">
+    <div class="colorEditorHead"><b>背景颜色</b><span class="colorSwatch" data-color-swatch aria-hidden="true"></span></div>
+    <div class="colorModes" role="group" aria-label="背景颜色类型">
+     <button type="button" data-color-type="solid" aria-pressed="true">纯色</button>
+     <button type="button" data-color-type="linear" aria-pressed="false">线性渐变</button>
+     <button type="button" data-color-type="radial" aria-pressed="false">径向渐变</button>
+    </div>
+    <div class="colorPreview" data-color-preview aria-hidden="true"></div>
+    <div class="colorSolid"><span>颜色</span><input type="color" data-color-solid value="#ffffff" aria-label="背景纯色"></div>
+    <div class="colorGradient" data-color-gradient hidden>
+     <div class="colorPresets">
+      <div class="between colorStopsHead"><span>渐变预设</span></div>
+      <div class="colorPresetList" data-preset-list></div>
+      <div class="colorPresetCreate"><input type="text" maxlength="24" data-preset-name placeholder="预设名称" aria-label="预设名称"><button type="button" class="colorPresetSave" data-preset-save>保存当前</button></div>
+     </div>
+     <label class="colorAngle"><span>角度</span><input type="range" min="0" max="360" step="1" value="90" data-color-angle aria-label="背景渐变角度"><output data-color-angle-output>90°</output></label>
+     <div class="between colorStopsHead"><span>渐变点</span><button type="button" class="link colorAdd" data-color-add>添加渐变点</button></div>
+     <div class="colorStops" data-color-stops></div>
+    </div>
+   </section>
+   <section class="colorEditor" data-color-editor="ink">
+    <div class="colorEditorHead"><b>码颜色</b><span class="colorSwatch" data-color-swatch aria-hidden="true"></span></div>
+    <div class="colorModes" role="group" aria-label="码颜色类型">
+     <button type="button" data-color-type="solid" aria-pressed="true">纯色</button>
+     <button type="button" data-color-type="linear" aria-pressed="false">线性渐变</button>
+     <button type="button" data-color-type="radial" aria-pressed="false">径向渐变</button>
+    </div>
+    <div class="colorPreview" data-color-preview aria-hidden="true"></div>
+    <div class="colorSolid"><span>颜色</span><input type="color" data-color-solid value="#000000" aria-label="码纯色"></div>
+    <div class="colorGradient" data-color-gradient hidden>
+     <div class="colorPresets">
+      <div class="between colorStopsHead"><span>渐变预设</span></div>
+      <div class="colorPresetList" data-preset-list></div>
+      <div class="colorPresetCreate"><input type="text" maxlength="24" data-preset-name placeholder="预设名称" aria-label="预设名称"><button type="button" class="colorPresetSave" data-preset-save>保存当前</button></div>
+     </div>
+     <label class="colorAngle"><span>角度</span><input type="range" min="0" max="360" step="1" value="90" data-color-angle aria-label="码渐变角度"><output data-color-angle-output>90°</output></label>
+     <div class="between colorStopsHead"><span>渐变点</span><button type="button" class="link colorAdd" data-color-add>添加渐变点</button></div>
+     <div class="colorStops" data-color-stops></div>
+    </div>
+   </section>
   </div>
   <hr>
   <div class="between"><label for="core">格心大小 <output id="percent">自动</output></label><button id="smallest" class="link blue"><i data-i="scan"></i>自动找最小</button></div>
@@ -13963,6 +14047,11 @@ const englishUI={
  '一笔码-手写动画':'Yibi-QR-handwriting','仍然导出当前视频':'Save video anyway',
  '精简后小图':'Cleanup thumbnail',
  '精简散点':'Dot cleanup','轻度':'Light','加强':'More',
+ '背景颜色':'Background color','码颜色':'Code color','背景颜色类型':'Background color type','码颜色类型':'Code color type',
+ '纯色':'Solid','线性渐变':'Linear gradient','径向渐变':'Radial gradient','颜色':'Color','背景纯色':'Background solid color','码纯色':'Code solid color',
+ '角度':'Angle','背景渐变角度':'Background gradient angle','码渐变角度':'Code gradient angle','渐变点':'Gradient stops','添加渐变点':'Add gradient stop','删除渐变点':'Remove gradient stop',
+ '渐变预设':'Gradient presets','预设名称':'Preset name','保存当前':'Save current','自定义预设':'Custom preset','已保存渐变预设':'Gradient preset saved','删除预设':'Delete preset',
+ '草莓牛奶':'Strawberry milk','葡萄汽水':'Grape soda','海盐苏打':'Sea salt soda','蜜桃乌龙':'Peach oolong','薄荷柠檬':'Mint lemon','星云莓果':'Nebula berry','太妃糖':'Toffee','蓝莓酸奶':'Blueberry yogurt',
  '挑选构图':'Pick a design','构图一':'Design 1','构图二':'Design 2','构图三':'Design 3',
  '一笔码 · 手绘二维码':'Yibi QR · Hand-drawn QR codes','一笔码':'Yibi QR','手绘二维码':'Hand-drawn QR codes',
  '本地离线':'Offline','使用说明':'Help','自动手写':'Auto lettering','自由涂鸦':'Free draw',
@@ -14034,6 +14123,7 @@ for(const [id,copy] of [['guideText',helpEnglish],['creditsText',aboutEnglish]])
 }
 let isEnglish=false;
 const uiMessages=new Map(),localLabels=[];
+let refreshColorEditors=()=>{};
 function localize(s){
  if(!isEnglish||!s)return s;
  if(Object.hasOwn(englishUI,s))return englishUI[s];
@@ -14073,7 +14163,7 @@ function initLanguage(){
   $('language').lang=en?'zh-CN':'en';
   for(const fn of localLabels)fn();
   for(const [id,s] of uiMessages)uiText(id,s);
-  zoomLabel();showTrim();
+  zoomLabel();showTrim();refreshColorEditors();
  }
  applyLanguage(lang==='en');
  if(isEnglish&&$('caption').value===$('caption').defaultValue)$('caption').value="Hi!\nWelcome to\nmy site";
@@ -14450,16 +14540,101 @@ function rrect(c,x,y,w,h,r){
  c.arcTo(x,y,x+w,y,k);
  c.closePath();
 }
+const colorSettings={
+ background:{type:'solid',color:'#ffffff',angle:90,stops:[{id:1,color:'#ffffff',offset:0},{id:2,color:'#ffffff',offset:1}]},
+ ink:{type:'solid',color:'#000000',angle:90,stops:[{id:3,color:'#000000',offset:0},{id:4,color:'#000000',offset:1}]}
+};
+const gradientPresetKey='yibi-qr-gradient-presets-v1';
+const builtInGradientPresets=[
+ {id:'strawberry-milk',name:'草莓牛奶',stops:[['#ffd6ec',0],['#ff9ed2',.25],['#ff6fb5',.5],['#d46bff',.75],['#8f6bff',1]]},
+ {id:'grape-soda',name:'葡萄汽水',stops:[['#e8c6ff',0],['#c58cff',.25],['#a86bff',.5],['#7a6bff',.75],['#5b6cff',1]]},
+ {id:'sea-salt-soda',name:'海盐苏打',stops:[['#d4f0ff',0],['#9ed8ff',.25],['#6fb6ff',.5],['#6f9cff',.75],['#7b8cff',1]]},
+ {id:'peach-oolong',name:'蜜桃乌龙',stops:[['#ffe0cc',0],['#ffb99e',.25],['#ff9a8b',.5],['#ff7f9e',.75],['#ff6fb5',1]]},
+ {id:'mint-lemon',name:'薄荷柠檬',stops:[['#e6fff2',0],['#b6ffe0',.25],['#6ff0c8',.5],['#5ecbff',.75],['#6fa8ff',1]]},
+ {id:'nebula-berry',name:'星云莓果',stops:[['#ffc6f2',0],['#ff8ee0',.25],['#c86bff',.5],['#8f6bff',.75],['#5ec8ff',1]]},
+ {id:'toffee',name:'太妃糖',stops:[['#ffe9c4',0],['#ffc98a',.25],['#ff9f6b',.5],['#ff7f8f',.75],['#c86bff',1]]},
+ {id:'blueberry-yogurt',name:'蓝莓酸奶',stops:[['#e0e8ff',0],['#b3c6ff',.25],['#8f9cff',.5],['#a06bff',.75],['#ff8ed0',1]]}
+].map(p=>({...p,builtIn:true,stops:p.stops.map(([color,offset],i)=>({id:p.id+'-'+i,color,offset}))}));
+function normalizeGradientPreset(item,index=0){
+ if(!item||typeof item.name!=='string'||!Array.isArray(item.stops))return null;
+ const stops=item.stops.map((stop,i)=>({
+  id:i,color:typeof stop.color==='string'&&/^#[0-9a-f]{6}$/i.test(stop.color)?stop.color:null,
+  offset:Number.isFinite(+stop.offset)?clamp(0,+stop.offset,1):null
+ })).filter(stop=>stop.color&&stop.offset!==null);
+ if(stops.length<2)return null;
+ return {id:typeof item.id==='string'&&item.id?item.id:'custom-'+Date.now()+'-'+index,name:item.name.trim().slice(0,24)||'自定义预设',stops,builtIn:false};
+}
+let customGradientPresets=[];
+try{
+ const stored=JSON.parse(localStorage.getItem(gradientPresetKey)||'[]');
+ if(Array.isArray(stored))customGradientPresets=stored.map(normalizeGradientPreset).filter(Boolean).slice(0,40);
+}catch{}
+function gradientPresets(){return builtInGradientPresets.concat(customGradientPresets)}
+function saveGradientPresets(){
+ try{localStorage.setItem(gradientPresetKey,JSON.stringify(customGradientPresets.map(({id,name,stops})=>({id,name,stops}))));}catch{}
+}
+let nextColorStopId=5;
+function hexRGB(value){
+ const hex=String(value||'').replace('#','');
+ const full=hex.length===3?hex.split('').map(c=>c+c).join(''):hex;
+ const n=parseInt(full,16);
+ return Number.isFinite(n)?[(n>>16)&255,(n>>8)&255,n&255]:[0,0,0];
+}
+function rgbHex(rgb){return '#'+rgb.map(v=>Math.round(clamp(0,v,255)).toString(16).padStart(2,'0')).join('')}
+function colorAtStops(stops,position){
+ const list=stops.slice().sort((a,b)=>a.offset-b.offset),t=clamp(0,position,1);
+ if(t<=list[0].offset)return list[0].color;
+ if(t>=list.at(-1).offset)return list.at(-1).color;
+ for(let i=1;i<list.length;i++)if(t<=list[i].offset){
+  const a=list[i-1],b=list[i],u=(t-a.offset)/(b.offset-a.offset||1);
+  const x=hexRGB(a.color),y=hexRGB(b.color);
+  return rgbHex(x.map((v,j)=>v+(y[j]-v)*u));
+ }
+ return list.at(-1).color;
+}
+function colorStopsCSS(config){
+ return config.stops.slice().sort((a,b)=>a.offset-b.offset).map(s=>`${s.color} ${Math.round(s.offset*100)}%`).join(',');
+}
+function colorCSS(config){
+ if(config.type==='solid')return config.color;
+ return config.type==='radial'?`radial-gradient(circle,${colorStopsCSS(config)})`:`linear-gradient(${config.angle}deg,${colorStopsCSS(config)})`;
+}
+function paintFor(c,config,w,h,x=0,y=0){
+ if(config.type==='solid')return config.color;
+ const cx=x+w/2,cy=y+h/2,stops=config.stops.slice().sort((a,b)=>a.offset-b.offset);
+ let gradient;
+ if(config.type==='radial')gradient=c.createRadialGradient(cx,cy,0,cx,cy,Math.hypot(w/2,h/2));
+ else{
+  const rad=(+config.angle||0)*Math.PI/180,dx=Math.sin(rad),dy=-Math.cos(rad),length=Math.abs(w*dx)+Math.abs(h*dy);
+  gradient=c.createLinearGradient(cx-dx*length/2,cy-dy*length/2,cx+dx*length/2,cy+dy*length/2);
+ }
+ for(const stop of stops)gradient.addColorStop(clamp(0,+stop.offset||0,1),stop.color);
+ return gradient;
+}
+function defaultInkColor(){return colorSettings.ink.type==='solid'&&colorSettings.ink.color.toLowerCase()==='#000000'}
+function tintLayer(source,config,w,h){
+ const layer=canvas(w,h),c=ctx(layer);c.drawImage(source,0,0);
+ c.globalCompositeOperation='source-in';c.fillStyle=paintFor(c,config,w,h);c.fillRect(0,0,w,h);
+ return layer;
+}
+
 function render(output=art,drawBase=base,asTemplate=false,preview=null){
  const c=ctx(output),{n,pitch:p,free}=q;
  const d=preview ? .20*p : +$('core').value/100*p;
  const matrix=preview?.code||code;
- c.save();c.fillStyle='#fff';c.fillRect(0,0,output.width,output.height);
+ c.save();
+ c.fillStyle=paintFor(c,colorSettings.background,output.width,output.height);
+ c.fillRect(0,0,output.width,output.height);
  c.translate(p*margin,p*margin);
- if(!asTemplate)c.drawImage(drawBase,0,0);
+ const backgroundPaint=paintFor(c,colorSettings.background,output.width,output.height,-p*margin,-p*margin);
+ const inkPaint=paintFor(c,colorSettings.ink,n*p,n*p);
  const festive=!asTemplate&&d<p*.85&&(preview?newYearArt.get(preview.ink):
   mode==='auto'&&visibleLayers().withArt&&newYearArt.get(artwork));
+ const useFestival=!!festive&&defaultInkColor();
  const styled=festive||(preview||mode==='auto'&&artwork)&&!asTemplate&&d<p*.85&&style===1;
+ if(!asTemplate){
+  c.drawImage(useFestival?drawBase:tintLayer(drawBase,colorSettings.ink,n*p,n*p),0,0);
+ }
  const square=!preview&&(mode==='free'||asTemplate||!artwork||d>p*.53);
  // Cohesive rounded/squircle marker styling inspired by antfu/qrcode-toolkit
  // unifies finder, alignment, and V7+ timing geometry with the hand-drawn marker ink.
@@ -14472,7 +14647,7 @@ function render(output=art,drawBase=base,asTemplate=false,preview=null){
  const inFinder=(x,y)=>(x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8);
  const inAlign=(x,y)=>q.align.some(([ax,ay,aw,ah])=>x>=ax&&x<ax+aw&&y>=ay&&y<ay+ah);
  for(let pass=0;pass<2;pass++){
-  c.fillStyle=pass?(festive?fireworkCenters[1]:'#000'):'#fff';c.beginPath();
+  c.fillStyle=pass?(useFestival?festivalColors[1]:inkPaint):backgroundPaint;c.beginPath();
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
    if(+matrix.getModule(x,y)!==pass)continue;
    if(pass&&!asTemplate&&!preview&&d<p&&trim?.hidden.has(y*n+x))continue;
@@ -14499,7 +14674,7 @@ function render(output=art,drawBase=base,asTemplate=false,preview=null){
   for(const [k,color] of festive.centers){
    const x=k%n,y=Math.floor(k/n);
    if(!free[k]||!matrix.getModule(x,y)||(!preview&&trim?.hidden.has(k)))continue;
-   c.fillStyle=color;
+   c.fillStyle=useFestival?color:inkPaint;
    c.beginPath();
    rrect(c,(x+.5)*p-d/2,(y+.5)*p-d/2,d,d,d*.36);
    c.fill();
@@ -14509,22 +14684,148 @@ function render(output=art,drawBase=base,asTemplate=false,preview=null){
   // Draw crisp, softly-rounded 7×7 finder markers preserving exact 1:1:3:1:1 scan ratios!
   const finders=[[0,0],[n-7,0],[0,n-7]];
   for(const [fx,fy] of finders){
-   c.fillStyle='#fff';c.fillRect(Math.max(0,fx-1)*p,Math.max(0,fy-1)*p,Math.min(n,fx+8)*p-Math.max(0,fx-1)*p,Math.min(n,fy+8)*p-Math.max(0,fy-1)*p);
-   c.fillStyle=festive?festivalColors[0]:'#000';c.beginPath();rrect(c,fx*p,fy*p,7*p,7*p,mkOuter*p);c.fill();
-   c.fillStyle='#fff';c.beginPath();rrect(c,(fx+1)*p,(fy+1)*p,5*p,5*p,mkMid*p);c.fill();
-   c.fillStyle=festive?festivalColors[2]:'#000';c.beginPath();rrect(c,(fx+2)*p,(fy+2)*p,3*p,3*p,mkInner*p);c.fill();
+   c.fillStyle=backgroundPaint;c.fillRect(Math.max(0,fx-1)*p,Math.max(0,fy-1)*p,Math.min(n,fx+8)*p-Math.max(0,fx-1)*p,Math.min(n,fy+8)*p-Math.max(0,fy-1)*p);
+   c.fillStyle=useFestival?festivalColors[0]:inkPaint;c.beginPath();rrect(c,fx*p,fy*p,7*p,7*p,mkOuter*p);c.fill();
+   c.fillStyle=backgroundPaint;c.beginPath();rrect(c,(fx+1)*p,(fy+1)*p,5*p,5*p,mkMid*p);c.fill();
+   c.fillStyle=useFestival?festivalColors[2]:inkPaint;c.beginPath();rrect(c,(fx+2)*p,(fy+2)*p,3*p,3*p,mkInner*p);c.fill();
   }
   // Draw matching softly-rounded 5×5 alignment sub-markers!
   for(const [ax,ay] of q.align){
-   c.fillStyle='#fff';c.fillRect(ax*p,ay*p,5*p,5*p);
-   c.fillStyle=festive?festivalColors[0]:'#000';c.beginPath();rrect(c,ax*p,ay*p,5*p,5*p,alOuter*p);c.fill();
-   c.fillStyle='#fff';c.beginPath();rrect(c,(ax+1)*p,(ay+1)*p,3*p,3*p,alOuter*.65*p);c.fill();
-   c.fillStyle=festive?festivalColors[2]:'#000';c.beginPath();rrect(c,(ax+2)*p,(ay+2)*p,p,p,p*.32);c.fill();
+   c.fillStyle=backgroundPaint;c.fillRect(ax*p,ay*p,5*p,5*p);
+   c.fillStyle=useFestival?festivalColors[0]:inkPaint;c.beginPath();rrect(c,ax*p,ay*p,5*p,5*p,alOuter*p);c.fill();
+   c.fillStyle=backgroundPaint;c.beginPath();rrect(c,(ax+1)*p,(ay+1)*p,3*p,3*p,alOuter*.65*p);c.fill();
+   c.fillStyle=useFestival?festivalColors[2]:inkPaint;c.beginPath();rrect(c,(ax+2)*p,(ay+2)*p,p,p,p*.32);c.fill();
   }
  }
  c.restore();
  if(asTemplate)guidesOn(c,true);
  if(output===art)showTrim();
+}
+function colorEditorVisuals(){
+ document.querySelectorAll('[data-color-editor]').forEach(root=>{
+  const config=colorSettings[root.dataset.colorEditor];
+  root.querySelector('[data-color-swatch]').style.background=colorCSS(config);
+  root.querySelector('[data-color-preview]').style.background=colorCSS(config);
+  const angle=root.querySelector('[data-color-angle]'),out=root.querySelector('[data-color-angle-output]');
+  angle.value=config.angle;out.textContent=config.angle+'°';
+  root.querySelector('.colorAngle').hidden=config.type==='radial';
+  angle.disabled=config.type!=='linear';
+ });
+}
+function gradientPresetCSS(preset){
+ return 'linear-gradient(90deg,'+preset.stops.slice().sort((a,b)=>a.offset-b.offset).map(stop=>stop.color+' '+Math.round(stop.offset*100)+'%').join(',')+')';
+}
+function renderGradientPresets(root){
+ const list=root.querySelector('[data-preset-list]');if(!list)return;
+ list.replaceChildren();
+ for(const preset of gradientPresets()){
+  const item=document.createElement('div');item.className='colorPreset';item.dataset.presetId=preset.id;
+  const apply=document.createElement('button');apply.type='button';apply.className='colorPresetApply';apply.dataset.presetApply='';apply.title=localize(preset.name);apply.setAttribute('aria-label',localize(preset.name));
+  const swatch=document.createElement('span');swatch.className='colorPresetSwatch';swatch.style.background=gradientPresetCSS(preset);
+  const name=document.createElement('span');name.textContent=localize(preset.name);apply.append(swatch,name);item.append(apply);
+  if(!preset.builtIn){
+   const remove=document.createElement('button');remove.type='button';remove.className='colorPresetDelete';remove.dataset.presetRemove='';remove.textContent='×';remove.title=localize('删除预设');remove.setAttribute('aria-label',localize('删除预设'));item.append(remove);
+  }
+  list.append(item);
+ }
+}
+function refreshColorEditor(root){
+ const config=colorSettings[root.dataset.colorEditor];
+ root.querySelectorAll('[data-color-type]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.colorType===config.type));
+ root.querySelector('[data-color-solid]').value=config.color;
+ root.querySelector('.colorSolid').hidden=config.type!=='solid';
+ root.querySelector('[data-color-gradient]').hidden=config.type==='solid';
+ const stops=root.querySelector('[data-color-stops]');stops.replaceChildren();
+ for(const stop of config.stops.slice().sort((a,b)=>a.offset-b.offset)){
+  const row=document.createElement('div');row.className='colorStop';row.dataset.stopId=stop.id;
+  const color=document.createElement('input');color.type='color';color.value=stop.color;color.setAttribute('aria-label',localize('颜色'));
+  const range=document.createElement('input');range.type='range';range.min=0;range.max=100;range.step=1;range.value=Math.round(stop.offset*100);range.setAttribute('aria-label',localize('渐变点'));
+  const number=document.createElement('input');number.type='number';number.min=0;number.max=100;number.step=1;number.value=Math.round(stop.offset*100);number.setAttribute('aria-label',localize('渐变点'));
+  const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.title=localize('删除渐变点');remove.setAttribute('aria-label',localize('删除渐变点'));remove.disabled=config.stops.length<=2;remove.dataset.colorRemove='';
+  row.append(color,range,number,remove);stops.append(row);
+ }
+ renderGradientPresets(root);
+ colorEditorVisuals();
+}
+let colorEditorTimer=0,colorEditorPending=false;
+function flushColorEditorChange(){
+ clearTimeout(colorEditorTimer);colorEditorTimer=0;
+ if(!colorEditorPending)return;
+ colorEditorPending=false;
+ if(!ready||!q)return;
+ render();redrawGuide();trigger(false);
+}
+function colorEditorChanged(){
+ colorEditorPending=true;
+ clearTimeout(colorEditorTimer);
+ colorEditorTimer=setTimeout(flushColorEditorChange,140);
+}
+function initColorEditors(){
+ for(const root of document.querySelectorAll('[data-color-editor]')){
+  const key=root.dataset.colorEditor,config=colorSettings[key];
+  root.addEventListener('click',event=>{
+   const removePreset=event.target.closest('[data-preset-remove]');
+   if(removePreset){
+    const item=removePreset.closest('[data-preset-id]'),id=item?.dataset.presetId;
+    if(id&&customGradientPresets.some(preset=>preset.id===id)){
+     customGradientPresets=customGradientPresets.filter(preset=>preset.id!==id);
+     saveGradientPresets();
+     document.querySelectorAll('[data-color-editor]').forEach(refreshColorEditor);
+    }
+    return;
+   }
+   const applyPreset=event.target.closest('[data-preset-apply]');
+   if(applyPreset){
+    const item=applyPreset.closest('[data-preset-id]'),preset=gradientPresets().find(value=>value.id===item?.dataset.presetId);
+    if(!preset)return;
+    config.stops=preset.stops.map(stop=>({id:nextColorStopId++,color:stop.color,offset:stop.offset}));
+    refreshColorEditor(root);colorEditorChanged();return;
+   }
+   const savePreset=event.target.closest('[data-preset-save]');
+   if(savePreset){
+    const input=root.querySelector('[data-preset-name]'),name=input.value.trim()||localize('自定义预设')+' '+(customGradientPresets.length+1);
+    customGradientPresets.unshift({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,stops:config.stops.map(stop=>({id:stop.id,color:stop.color,offset:stop.offset})),builtIn:false});
+    customGradientPresets=customGradientPresets.slice(0,40);saveGradientPresets();input.value='';
+    document.querySelectorAll('[data-color-editor]').forEach(refreshColorEditor);showToast('已保存渐变预设');return;
+   }
+   const type=event.target.closest('[data-color-type]');
+   if(type){
+    const next=type.dataset.colorType;if(next===config.type)return;
+    if(config.type==='solid'&&next!=='solid')config.stops.forEach(stop=>stop.color=config.color);
+    if(config.type!=='solid'&&next==='solid')config.color=colorAtStops(config.stops,0);
+    config.type=next;refreshColorEditor(root);colorEditorChanged();return;
+   }
+   const add=event.target.closest('[data-color-add]');
+   if(add){
+    const list=config.stops.slice().sort((a,b)=>a.offset-b.offset);let gap=-1,offset=.5;
+    for(let i=1;i<list.length;i++)if(list[i].offset-list[i-1].offset>gap){gap=list[i].offset-list[i-1].offset;offset=(list[i].offset+list[i-1].offset)/2}
+    config.stops.push({id:nextColorStopId++,color:colorAtStops(config.stops,offset),offset});
+    refreshColorEditor(root);colorEditorChanged();return;
+   }
+   const remove=event.target.closest('[data-color-remove]');
+   if(remove&&config.stops.length>2){
+    const id=+remove.closest('.colorStop').dataset.stopId;config.stops=config.stops.filter(stop=>stop.id!==id);
+    refreshColorEditor(root);colorEditorChanged();
+   }
+  });
+  root.addEventListener('input',event=>{
+   const target=event.target,stopRow=target.closest('.colorStop');
+   if(target.matches('[data-color-solid]'))config.color=target.value;
+   else if(target.matches('[data-color-angle]'))config.angle=+target.value;
+   else if(stopRow){
+    const stop=config.stops.find(item=>item.id===+stopRow.dataset.stopId);if(!stop)return;
+    if(target.type==='color')stop.color=target.value;
+    else{
+     const value=Number(target.value);stop.offset=Number.isFinite(value)?clamp(0,value/100,1):stop.offset;
+     const range=stopRow.querySelector('input[type=range]'),number=stopRow.querySelector('input[type=number]');
+     range.value=number.value=Math.round(stop.offset*100);
+    }
+   }else return;
+   colorEditorVisuals();colorEditorChanged();
+  });
+  refreshColorEditor(root);
+ }
+ refreshColorEditors=()=>document.querySelectorAll('[data-color-editor]').forEach(refreshColorEditor);
 }
 function setBusy(msg=''){
  $('busy').hidden=!msg;uiText('busy',msg);
@@ -15138,16 +15439,17 @@ function gifBlocks(indices,bitsPerPixel){
  return out;
 }
 
-// Keep 32 neutrals, dark code centers and 15 shades of each festive ink. Cache
-// the nearest palette index for antialiased edges and fading particles.
+// Keep a compact neutral palette for the default export. Custom colors use a
+// sampled 256-color palette so gradients and antialiased edges survive GIF export.
 function inkPalette(festive){
- const palette=[];
- for(let i=0;i<32;i++){
-  const v=Math.round(i*255/31);
-  palette.push(v,v,v);
- }
+ const neutral=[];
+ for(let i=0;i<32;i++){const v=Math.round(i*255/31);neutral.push(v,v,v)}
+ const plain=colorSettings.background.type==='solid'&&colorSettings.background.color.toLowerCase()==='#ffffff'&&
+  colorSettings.ink.type==='solid'&&colorSettings.ink.color.toLowerCase()==='#000000';
+ if(!festive&&!plain)return sampledColorPalette();
+ const palette=neutral;
  if(!festive)return {palette,bits:5};
- const components=color=>color.slice(1).match(/../g).map(hex=>parseInt(hex,16));
+ const components=color=>hexRGB(color);
  for(const [i,color] of festivalColors.entries()){
   palette.push(...components(fireworkCenters[i]));
   const rgb=components(color);
@@ -15155,7 +15457,6 @@ function inkPalette(festive){
  }
  const cache=new Int16Array(32768).fill(-1);
  function quantize(r,g,b){
-  if(r===g&&g===b)return r>>3;
   const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
   if(cache[key]>=0)return cache[key];
   let best=Infinity,index=0;
@@ -15163,8 +15464,29 @@ function inkPalette(festive){
    const cost=(r-palette[i])**2+2*(g-palette[i+1])**2+(b-palette[i+2])**2;
    if(cost<best){best=cost;index=i/3}
   }
-  cache[key]=index;
-  return index;
+  cache[key]=index;return index;
+ }
+ return {palette,bits:8,quantize};
+}
+function sampledColorPalette(){
+ const palette=[],background=colorSettings.background,ink=colorSettings.ink;
+ const at=(config,t)=>config.type==='solid'?config.color:colorAtStops(config.stops,t);
+ for(let i=0;i<32;i++){
+  const t=(i+.5)/32,b=hexRGB(at(background,t)),k=hexRGB(at(ink,t));
+  for(let j=0;j<8;j++){
+   const u=j/7;palette.push(...b.map((v,index)=>Math.round(v+(k[index]-v)*u)));
+  }
+ }
+ const cache=new Int16Array(32768).fill(-1);
+ function quantize(r,g,b){
+  const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+  if(cache[key]>=0)return cache[key];
+  let best=Infinity,index=0;
+  for(let i=0;i<palette.length;i+=3){
+   const cost=(r-palette[i])**2+2*(g-palette[i+1])**2+(b-palette[i+2])**2;
+   if(cost<best){best=cost;index=i/3}
+  }
+  cache[key]=index;return index;
  }
  return {palette,bits:8,quantize};
 }
@@ -15393,7 +15715,7 @@ function inkPlayer(plan,size){
  c.lineJoin=c.lineCap='round';c.strokeStyle=pattern;
  let current=0,previous=-1,progress=0;
  function begin(){
-  c.fillStyle='white';c.fillRect(0,0,size,size);
+  c.fillStyle=paintFor(c,colorSettings.background,size,size);c.fillRect(0,0,size,size);
   c.fillStyle=pattern;
   // 8×8 protected regions include a separator. Even a one-pixel overlap
   // beyond it can expose an adjacent letter before the pen gets there.
@@ -15786,9 +16108,11 @@ $('smallest').onclick=()=>{
 $('result').onclick=()=>detail();
 $('template').onclick=()=>{
  if(!ready)return;
+ flushColorEditorChange();
  const C=canvas(art.width);render(C,base,true);saveImage(C,'一笔码-格心练习纸');
 };
 $('save').onclick=()=>{
+ flushColorEditorChange();
  if(!tests||!ready)return;
  if(!tests.all)detail(true);
  else saveImage(art,mode==='free'?'一笔码-涂鸦':'一笔码-手写');
@@ -15818,7 +16142,7 @@ window.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey){if(k==='z'||k==='y'){e.preventDefault();undo(k==='y'||e.shiftKey)}}
  else if(k==='b'||k==='e')chooseTool(k==='b'?'pen':'erase');
 });
-initLanguage();controls();zPromise=loadDecoder();
+initColorEditors();initLanguage();controls();zPromise=loadDecoder();
 Promise.allSettled(['Ink','Casual','Quick'].map(f=>document.fonts.load('30px '+f))).then(()=>schedule());
 
 </script>
